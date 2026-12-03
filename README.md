@@ -78,7 +78,7 @@ To stop without losing data: `docker compose stop`
 ## Demo: Incremental Load
 
 ```bash
-curl -X POST "http://localhost:8000/simulate/new-orders?n=500"
+curl -X POST "http://localhost:8000/simulate/new-orders?n=[number of order]"
 ```
 
 Then run `dag_00_master` and check:
