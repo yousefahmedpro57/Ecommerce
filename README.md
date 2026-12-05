@@ -104,3 +104,4 @@ docker compose -f docker-compose.yml -f docker-compose.streaming.yml up -d redpa
 python3 stream/consumer.py   # terminal 1
 python3 stream/producer.py   # terminal 2 (stop it before running the DAGs)
 ```
+![E-Commerce Analytics Dashboard](docs/dashboard_after_stream.png)
