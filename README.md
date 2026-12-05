@@ -19,6 +19,10 @@ flowchart LR
     AF -.-> G
 ```
 
+## Dashboard
+
+![E-Commerce Analytics Dashboard](docs/dashboard.png)
+
 ## Tech Stack
 
 | Tool | Usage |
