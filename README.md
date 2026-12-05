@@ -43,9 +43,10 @@ flowchart LR
 
 ## Key Numbers
 
-- ~149,441 customers (99,441 Olist + 50,000 API)
-- `fact_orders`: 112,650 (Olist) + 96,975 (API)
-- 3,025 invalid records rejected into quarantine
+- 149,441 total customers in gold.dim_customer (50,009 rows in bronze.api_customers)
+- 209,717 total rows in gold.fact_orders (100,014 rows in bronze.api_orders, order dates from 2016-09-04 to 2026-08-09 via date_key)
+- 2,933 invalid records rejected into quarantine (silver.rejected_rows)
+- Dimension counts: 32,951 products (gold.dim_product), 3,095 sellers (gold.dim_seller), 4,018 dates (gold.dim_date)
 - Prices converted to USD/EUR using the rate at order time
 
 ## Design Decisions
