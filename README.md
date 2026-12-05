@@ -11,6 +11,7 @@ flowchart LR
     A[Olist CSV<br/>9 tables] --> B
     C[Mock API<br/>FastAPI + Faker] --> B
     D[Frankfurter API<br/>USD/EUR rates] --> B
+    P[Producer] --> R[Redpanda] --> K[Consumer] --> B
     B[(Bronze<br/>raw)] --> S[(Silver<br/>cleaned + quarantine)]
     S --> G[(Gold<br/>Star Schema)]
     G --> M[Dashboard<br/>Metabase]
@@ -96,3 +97,10 @@ SELECT COUNT(*) FROM gold.fact_orders;
 
 Yousef Ahmed, Data Engineering Diploma graduation project.
 
+## Streaming Demo
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.streaming.yml up -d redpanda
+python3 stream/consumer.py   # terminal 1
+python3 stream/producer.py   # terminal 2 (stop it before running the DAGs)
+```
