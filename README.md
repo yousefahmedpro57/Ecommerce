@@ -105,3 +105,14 @@ python3 stream/consumer.py   # terminal 1
 python3 stream/producer.py   # terminal 2 (stop it before running the DAGs)
 ```
 ![E-Commerce Analytics Dashboard](docs/dashboard_after_stream.png)
+## Azure Data Lake Storage Gen2 (Raw Archive)
+
+Raw snapshots from project data sources are archived in Azure Data Lake Storage Gen2 (`ecommerc`) partitioned by run date (`YYYY-MM-DD`) via `datalake/upload_raw.py`:
+
+* **`raw-olist/<YYYY-MM-DD>/`**: Raw Olist CSV datasets.
+* **`raw-api/<YYYY-MM-DD>/`**: Extracted JSON payloads for `customers` and `orders`.
+* **`raw-fx/<YYYY-MM-DD>/`**: Raw snapshot of `bronze.fx_rates` from SQL Server.
+
+### Execution & Lifecycle
+* Export `AZURE_STORAGE_CONNECTION_STRING` in the shell environment before running `python3 datalake/upload_raw.py` (never hardcode keys in repository files).
+* Cloud storage resources can be provisioned on demand for testing or presentation preparation and torn down afterward to manage cost and security.
